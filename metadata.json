@@ -1,0 +1,6 @@
+{
+  "name": "VoxelCraft AI",
+  "description": "An AI-powered Micro-SaaS for generating and editing 3D voxel and procedural worlds instantly via text prompts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
