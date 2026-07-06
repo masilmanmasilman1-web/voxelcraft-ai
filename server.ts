@@ -10,6 +10,7 @@ dotenv.config();
 // Resolve paths for ES Modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ROOT_DIR = __dirname;
 
 const app = express();
 const PORT = 3000;
@@ -17,7 +18,7 @@ const PORT = 3000;
 app.use(express.json({ limit: "10mb" }));
 
 // Establish file-based database path
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = path.join(ROOT_DIR, "data");
 const WORLDS_FILE = path.join(DATA_DIR, "worlds.json");
 
 // Ensure the database directory and file exist with initial mock data
@@ -988,14 +989,14 @@ You output strict and precise JSON matching the schema exactly. You have expert,
 });
 
 // Vite middleware and production asset delivery
-const distPath = path.join(process.cwd(), "dist");
+const distPath = path.join(ROOT_DIR, "dist");
 app.use(express.static(distPath));
 app.get("*", (req, res) => {
   res.sendFile(path.join(distPath, "index.html"));
 });
 
-// Only listen when not in Vercel serverless environment
-if (!process.env.VERCEL) {
+// Only listen when not in a serverless environment (Vercel or Netlify)
+if (!process.env.VERCEL && !process.env.NETLIFY) {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`[VoxelCraft AI Server] running at http://0.0.0.0:${PORT}`);
   });
