@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# VoxelCraft AI - Universal Game Engine
 
-# Run and deploy your AI Studio app
+AI-powered 3D/2D game generator built with Three.js, React 19, Canvas2D, Gemini 3.5 & Groq.
 
-This contains everything you need to run your app locally.
+## Deploy to Netlify (click once)
 
-View your app in AI Studio: https://ai.studio/apps/ee6884fc-b897-4553-b9c2-8de337c4bcca
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/masilmanmasilman1-web/voxelcraft-ai)
+
+After deploying, go to **Site settings → Environment variables** and add:
+- `GEMINI_API_KEY` = your Gemini API key
+- `GROQ_API_KEY` = your Groq API key (optional)
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+# Set GEMINI_API_KEY in .env
+npm run dev
+```
 
+## What It Can Generate
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **3D Worlds**: Voxel/terrain landscapes, biomes, day/night cycles, structures
+- **2D Games**: Platformers, shooters, Breakout, Pong, Snake, Flappy Bird, Space Shooter, puzzles, racing, sports - literally any game type
+- **Hybrid**: 3D world with a 2D game overlay
